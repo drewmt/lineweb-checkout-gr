@@ -1,0 +1,23 @@
+{
+  "name": "lineweb-checkout-gr",
+  "version": "0.1.0",
+  "releaseDate": "2026-08-05 00:00+0000",
+  "private": true,
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "build": "php -r \"echo 'No compiled assets required.\\n';\"",
+    "lint:php": "find . -name '*.php' -exec php -l {} +",
+    "plugin-zip": "wp-scripts plugin-zip",
+    "test:unit": "php tests/run.php"
+  },
+  "files": [
+    "assets",
+    "includes",
+    "languages",
+    "lineweb-checkout-gr.php",
+    "readme.txt"
+  ],
+  "devDependencies": {
+    "@wordpress/scripts": "^34.0.0"
+  }
+}

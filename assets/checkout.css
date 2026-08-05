@@ -1,0 +1,17 @@
+.lineweb-checkout-gr-invoice-field[hidden] {
+	display: none !important;
+}
+
+.lineweb-checkout-gr-details dl > div {
+	display: grid;
+	grid-template-columns: minmax(140px, 0.4fr) 1fr;
+	gap: 12px;
+}
+
+.lineweb-checkout-gr-details dt {
+	font-weight: 700;
+}
+
+.lineweb-checkout-gr-details dd {
+	margin: 0;
+}

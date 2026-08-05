@@ -1,0 +1,231 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR Lineweb
+# This file is distributed under the same license as the Lineweb Checkout GR package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Lineweb Checkout GR 0.1.0\n"
+"Report-Msgid-Bugs-To: info@lineweb.gr\n"
+"POT-Creation-Date: 2026-08-05 00:00+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: includes/admin-page.php:12 includes/admin-page.php:94
+msgid "Lineweb Checkout GR"
+msgstr ""
+
+#: includes/admin-page.php:12
+msgid "Checkout GR"
+msgstr ""
+
+#: includes/admin-page.php:87
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: includes/admin-page.php:94
+msgid "Greek checkout data, without duplicate company fields."
+msgstr ""
+
+#: includes/admin-page.php:94
+msgid ""
+"Receipt or invoice details for classic and block checkout, using "
+"WooCommerce CRUD and a single canonical order contract."
+msgstr ""
+
+#: includes/admin-page.php:95
+msgid "Lineweb — Creative Digital Agency"
+msgstr ""
+
+#: includes/admin-page.php:95
+msgid "Checkout GR is active"
+msgstr ""
+
+#: includes/admin-page.php:95
+#, php-format
+msgid "Version %s · HPOS ready"
+msgstr ""
+
+#: includes/admin-page.php:97
+msgid "Classic + Blocks"
+msgstr ""
+
+#: includes/admin-page.php:97
+msgid "One data contract"
+msgstr ""
+
+#: includes/admin-page.php:97
+msgid "Local checksum"
+msgstr ""
+
+#: includes/admin-page.php:97
+msgid "No AADE/VIES claim"
+msgstr ""
+
+#: includes/admin-page.php:97
+msgid "No bulk migration"
+msgstr ""
+
+#: includes/admin-page.php:97 includes/admin-page.php:100
+msgid "Preview only"
+msgstr ""
+
+#: includes/admin-page.php:98
+msgid "Compatibility diagnostics"
+msgstr ""
+
+#: includes/admin-page.php:98
+msgid "These checks are read-only and do not edit checkout fields or orders."
+msgstr ""
+
+#: includes/admin-page.php:99
+msgid "Potential duplicate fields"
+msgstr ""
+
+#: includes/admin-page.php:99
+msgid ""
+"No conflicting VAT, tax-office, or duplicate invoice-company field keys "
+"detected."
+msgstr ""
+
+#: includes/admin-page.php:99
+msgid "Ready"
+msgstr ""
+
+#: includes/admin-page.php:99
+msgid "Review"
+msgstr ""
+
+#: includes/admin-page.php:100
+msgid "Legacy migration preview"
+msgstr ""
+
+#: includes/admin-page.php:100
+msgid "No known legacy meta keys detected."
+msgstr ""
+
+#: includes/admin-page.php:102
+msgid "What is included"
+msgstr ""
+
+#: includes/admin-page.php:102
+msgid "Checkout"
+msgstr ""
+
+#: includes/admin-page.php:102
+msgid ""
+"Receipt or invoice, WooCommerce billing company, VAT number, tax office, "
+"and business activity."
+msgstr ""
+
+#: includes/admin-page.php:102
+msgid "Order lifecycle"
+msgstr ""
+
+#: includes/admin-page.php:102
+msgid ""
+"Order admin, transactional emails, My Account details, privacy export, and "
+"erasure."
+msgstr ""
+
+#: includes/admin-page.php:102
+msgid "Deliberate limits"
+msgstr ""
+
+#: includes/admin-page.php:102
+msgid ""
+"No myDATA, PDF documents, numbering, tax calculation, AADE/VIES calls, COD "
+"fees, courier, or payment rules."
+msgstr ""
+
+#: includes/admin-page.php:103
+msgid "Built by Lineweb"
+msgstr ""
+
+#: includes/admin-page.php:103
+msgid "Custom websites, software, and practical automation · Thessaloniki, Greece"
+msgstr ""
+
+#: includes/checkout-fields.php:49 includes/checkout-fields.php:164
+#: includes/order-data.php:101 includes/order-data.php:105
+msgid "Document type"
+msgstr ""
+
+#: includes/checkout-fields.php:56 includes/checkout-fields.php:169
+#: includes/order-data.php:101
+msgid "Receipt"
+msgstr ""
+
+#: includes/checkout-fields.php:60 includes/checkout-fields.php:170
+#: includes/order-data.php:105
+msgid "Invoice"
+msgstr ""
+
+#: includes/checkout-fields.php:71 includes/checkout-fields.php:183
+#: includes/order-data.php:107
+msgid "VAT number (ΑΦΜ)"
+msgstr ""
+
+#: includes/checkout-fields.php:79 includes/checkout-fields.php:184
+#: includes/order-data.php:108
+msgid "Tax office (ΔΟΥ)"
+msgstr ""
+
+#: includes/checkout-fields.php:83 includes/checkout-fields.php:185
+#: includes/order-data.php:109
+msgid "Business activity"
+msgstr ""
+
+#: includes/checkout-fields.php:150 includes/checkout-fields.php:227
+msgid "Enter a valid 9-digit Greek VAT number."
+msgstr ""
+
+#: includes/checkout-fields.php:215 includes/checkout-fields.php:260
+msgid "Company name is required for an invoice."
+msgstr ""
+
+#: includes/checkout-fields.php:216 includes/checkout-fields.php:250
+msgid "VAT number is required for an invoice."
+msgstr ""
+
+#: includes/checkout-fields.php:217 includes/checkout-fields.php:251
+msgid "Tax office is required for an invoice."
+msgstr ""
+
+#: includes/checkout-fields.php:218 includes/checkout-fields.php:252
+msgid "Business activity is required for an invoice."
+msgstr ""
+
+#: includes/checkout-fields.php:230
+msgid "Tax office must be 100 characters or fewer."
+msgstr ""
+
+#: includes/checkout-fields.php:233
+msgid "Business activity must be 160 characters or fewer."
+msgstr ""
+
+#: includes/order-data.php:106
+msgid "Company"
+msgstr ""
+
+#: includes/order-data.php:123
+msgid "Greek document details"
+msgstr ""
+
+#: includes/order-data.php:158
+msgid "Document details"
+msgstr ""
+
+#: includes/privacy.php:18 includes/privacy.php:65
+msgid "Lineweb Checkout GR order data"
+msgstr ""
+
+#: includes/privacy.php:49
+msgid "Greek checkout document details"
+msgstr ""

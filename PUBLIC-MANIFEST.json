@@ -1,0 +1,117 @@
+{
+  "plugin": "lineweb-checkout-gr",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "21bb46f943030831bcb6cd25f71b1daa5733c849bf79bf239967287864c1b458"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "474f15f04d65d9e7f009991ff2f12815245f60cc376649019b67bfe692329f8e"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "e8aa9b9f83a05d23356b4b5430549340ddafc0ec5d1edecd21d3d15d4e337180"
+    },
+    {
+      "path": "README.md",
+      "sha256": "97ca2655bfbc0522cf826d1ce31fbc1b89bd8719ed7c0ddfe94d8e9bd77de6eb"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "1291a31817a01e93ba442c668d1daa71e3e961624a0e5b19b356e4310f5af972"
+    },
+    {
+      "path": "SUPPORT.md",
+      "sha256": "9be0c8063aa5321fbcb67a4ec7c74e543755bc0ba8442a635de10d043428cd6d"
+    },
+    {
+      "path": "assets/admin.css",
+      "sha256": "24296b5a39dd2d7b263ba92479089ae007273d2a5251e66b89e3202491c49afc"
+    },
+    {
+      "path": "assets/checkout.css",
+      "sha256": "73df47af3f5719cc3ca9bb27e239a2313e1b0f43650ed102b98a8bdabfe29ad8"
+    },
+    {
+      "path": "assets/checkout.js",
+      "sha256": "5e846a64cf90f0716c1a8bc3fec1d397388fb357a14d1442839538980588314b"
+    },
+    {
+      "path": "assets/lineweb-logo.png",
+      "sha256": "0aa0e744e33029b30875eba73f4cb3b6eeb8a46230ba0e5873fe071171e38a4f"
+    },
+    {
+      "path": "includes/admin-page.php",
+      "sha256": "6e4589cc7120b898aef2ce1954b99a12465d8e0588963f1caf38aa41894bae7f"
+    },
+    {
+      "path": "includes/checkout-fields.php",
+      "sha256": "e26680acb6ca15627953fcea54c3d48d3d00446477f6caa237d30ed6175806a5"
+    },
+    {
+      "path": "includes/order-data.php",
+      "sha256": "b110ce15a43838fceb4401a0702bce9938d98971e466e68cbcecf8fc57d17121"
+    },
+    {
+      "path": "includes/privacy.php",
+      "sha256": "ec3adc6cf5da16dd00d7794b709aa34998667b58fe8d02fb79036ef94c760a43"
+    },
+    {
+      "path": "includes/validation.php",
+      "sha256": "6145cf7faffc734676fff18c1923b9f6d570cef35a433a43ffed59c667c98e26"
+    },
+    {
+      "path": "languages/lineweb-checkout-gr-el_GR.mo",
+      "sha256": "070bd79f9b4e4b8629b61f04a8be1884b472ffec8378f46208a71803c4e85140"
+    },
+    {
+      "path": "languages/lineweb-checkout-gr-el_GR.po",
+      "sha256": "7a18030c6bdaeee75732d2a24120de235cfc229a71488bc4c93ac433f8a57b08"
+    },
+    {
+      "path": "languages/lineweb-checkout-gr.pot",
+      "sha256": "1ad2cfd9d4153ace85c75fb7aab598b653fd52c0935a03919edaee3181219d94"
+    },
+    {
+      "path": "lineweb-checkout-gr.php",
+      "sha256": "04c37761896ef4efb3b02d576268d9530fa6b6c9e494aa4205a4e2fb887eb6ad"
+    },
+    {
+      "path": "package.json",
+      "sha256": "79cd84badb56a43d81a5c81670fb188d409aa6e1f9348d73a8a1312536829779"
+    },
+    {
+      "path": "readme.txt",
+      "sha256": "fab9aa87ebbfc02fb44c43753e7ace7b09af2c16af847db58e63c367aff72339"
+    },
+    {
+      "path": "tests/run.php",
+      "sha256": "20528a791cdc8f4af6f339d6c03817cde2c778fe1decb1b2e22dbd1dcf2a19c4"
+    },
+    {
+      "path": "wordpress-org-assets/banner-1544x500.png",
+      "sha256": "a2f252a676cc54d7d0889d13135ee0f1e5aa6665c22899f58d8893efd396302b"
+    },
+    {
+      "path": "wordpress-org-assets/banner-772x250.png",
+      "sha256": "696026b01e10fd207ad433f6980e87155da8ec70800c2e58daf53ae76c586c33"
+    },
+    {
+      "path": "wordpress-org-assets/icon-128x128.png",
+      "sha256": "df80cb295739dce796d33f12cc6d36922cd6625b68ee30e5e0cb7dc25fc25aa5"
+    },
+    {
+      "path": "wordpress-org-assets/icon-256x256.png",
+      "sha256": "4de7c26974d33f8b93f1e1bc6bd43d32605cd425e7d5334888cfed0ede7562e9"
+    },
+    {
+      "path": "wordpress-org-assets/screenshot-1.jpg",
+      "sha256": "278bc3b2a55914aa388bd5c8cff70fcf4286e1600345e822ca3a531162efbdab"
+    },
+    {
+      "path": "wordpress-org-assets/screenshot-2.jpg",
+      "sha256": "137099d08b537abce3e14cff49e8c7b52b9a7d5125dcc8c932f2becc6155e213"
+    }
+  ]
+}
