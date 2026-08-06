@@ -1,6 +1,6 @@
-# Lineweb Checkout GR
+# Lineweb Checkout GR — Greek WooCommerce Receipt & Invoice Fields
 
-Greek receipt and invoice data for WooCommerce, using one consistent field contract across classic Checkout and the official Checkout Block.
+A free Greek WooCommerce checkout plugin for receipt or invoice selection, ΑΦΜ validation, ΔΟΥ and business details, using one consistent field contract across classic Checkout and the official Checkout Block.
 
 The plugin reuses WooCommerce's existing company field, validates the format and checksum of a Greek VAT number locally, and keeps the submitted details available throughout the order lifecycle. It is independently installable, GPL licensed, HPOS compatible, and makes no external validation requests.
 
