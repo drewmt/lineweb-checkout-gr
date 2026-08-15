@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Lineweb Checkout GR 0.1.0\n"
 "Report-Msgid-Bugs-To: info@lineweb.gr\n"
-"POT-Creation-Date: 2026-08-05 00:00+0000\n"
-"PO-Revision-Date: 2026-08-05 00:00+0000\n"
+"POT-Creation-Date: 2026-08-15 00:00+0000\n"
+"PO-Revision-Date: 2026-08-15 00:00+0000\n"
 "Last-Translator: Lineweb <info@lineweb.gr>\n"
 "Language-Team: Greek\n"
 "Language: el_GR\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Lineweb reviewed localization map\n"
 
-#: includes/admin-page.php:12 includes/admin-page.php:94
+#: includes/admin-page.php:12 includes/admin-page.php:101
 msgid "Lineweb Checkout GR"
 msgstr "Lineweb Checkout GR"
 
@@ -22,15 +22,15 @@ msgstr "Lineweb Checkout GR"
 msgid "Checkout GR"
 msgstr "Checkout GR"
 
-#: includes/admin-page.php:87
+#: includes/admin-page.php:93
 msgid "You do not have permission to access this page."
 msgstr "Δεν έχετε δικαίωμα πρόσβασης σε αυτή τη σελίδα."
 
-#: includes/admin-page.php:94
+#: includes/admin-page.php:101
 msgid "Greek checkout data, without duplicate company fields."
 msgstr "Ελληνικά στοιχεία checkout, χωρίς διπλά πεδία εταιρείας."
 
-#: includes/admin-page.php:94
+#: includes/admin-page.php:101
 msgid ""
 "Receipt or invoice details for classic and block checkout, using "
 "WooCommerce CRUD and a single canonical order contract."
@@ -39,58 +39,59 @@ msgstr ""
 "Block, με WooCommerce CRUD και ένα ενιαίο κανονικό μοντέλο δεδομένων "
 "παραγγελίας."
 
-#: includes/admin-page.php:95
+#: includes/admin-page.php:102
 msgid "Lineweb — Creative Digital Agency"
 msgstr "Lineweb — Δημιουργικό Ψηφιακό Γραφείο"
 
-#: includes/admin-page.php:95
+#: includes/admin-page.php:102
 msgid "Checkout GR is active"
 msgstr "Το Checkout GR είναι ενεργό"
 
-#: includes/admin-page.php:95
+#: includes/admin-page.php:104
+#. translators: %s: Plugin version.
 #, php-format
 msgid "Version %s · HPOS ready"
 msgstr "Έκδοση %s · Έτοιμο για HPOS"
 
-#: includes/admin-page.php:97
+#: includes/admin-page.php:107
 msgid "Classic + Blocks"
 msgstr "Κλασικό + Blocks"
 
-#: includes/admin-page.php:97
+#: includes/admin-page.php:107
 msgid "One data contract"
 msgstr "Ένα μοντέλο δεδομένων"
 
-#: includes/admin-page.php:97
+#: includes/admin-page.php:107
 msgid "Local checksum"
 msgstr "Τοπικός έλεγχος checksum"
 
-#: includes/admin-page.php:97
+#: includes/admin-page.php:107
 msgid "No AADE/VIES claim"
 msgstr "Χωρίς ισχυρισμό ΑΑΔΕ/VIES"
 
-#: includes/admin-page.php:97
+#: includes/admin-page.php:107
 msgid "No bulk migration"
 msgstr "Χωρίς μαζική μεταφορά"
 
-#: includes/admin-page.php:97 includes/admin-page.php:100
+#: includes/admin-page.php:107 includes/admin-page.php:111
 msgid "Preview only"
 msgstr "Μόνο προεπισκόπηση"
 
-#: includes/admin-page.php:98
+#: includes/admin-page.php:108
 msgid "Compatibility diagnostics"
 msgstr "Διαγνωστικά συμβατότητας"
 
-#: includes/admin-page.php:98
+#: includes/admin-page.php:108
 msgid "These checks are read-only and do not edit checkout fields or orders."
 msgstr ""
 "Αυτοί οι έλεγχοι είναι μόνο για ανάγνωση και δεν αλλάζουν πεδία checkout ή "
 "παραγγελίες."
 
-#: includes/admin-page.php:99
+#: includes/admin-page.php:109
 msgid "Potential duplicate fields"
 msgstr "Πιθανά διπλά πεδία"
 
-#: includes/admin-page.php:99
+#: includes/admin-page.php:109
 msgid ""
 "No conflicting VAT, tax-office, or duplicate invoice-company field keys "
 "detected."
@@ -98,31 +99,49 @@ msgstr ""
 "Δεν εντοπίστηκαν συγκρουόμενα πεδία ΑΦΜ, ΔΟΥ ή διπλό πεδίο εταιρείας "
 "τιμολογίου."
 
-#: includes/admin-page.php:99
+#: includes/admin-page.php:109 includes/admin-page.php:110
 msgid "Ready"
 msgstr "Έτοιμο"
 
-#: includes/admin-page.php:99
+#: includes/admin-page.php:109 includes/admin-page.php:110
 msgid "Review"
 msgstr "Έλεγχος"
 
-#: includes/admin-page.php:100
+#: includes/admin-page.php:110
+msgid "WooCommerce company field"
+msgstr "Πεδίο εταιρείας WooCommerce"
+
+#: includes/admin-page.php:110
+msgid ""
+"The core company field is hidden. Invoice checkout cannot complete until it "
+"is enabled in WooCommerce settings."
+msgstr ""
+"Το βασικό πεδίο εταιρείας είναι κρυφό. Το checkout τιμολογίου δεν μπορεί να "
+"ολοκληρωθεί μέχρι να ενεργοποιηθεί στις ρυθμίσεις του WooCommerce."
+
+#: includes/admin-page.php:110
+msgid "The core WooCommerce company field is available for invoice checkout."
+msgstr ""
+"Το βασικό πεδίο εταιρείας του WooCommerce είναι διαθέσιμο για checkout "
+"τιμολογίου."
+
+#: includes/admin-page.php:111
 msgid "Legacy migration preview"
 msgstr "Προεπισκόπηση μεταφοράς παλιών δεδομένων"
 
-#: includes/admin-page.php:100
+#: includes/admin-page.php:111
 msgid "No known legacy meta keys detected."
 msgstr "Δεν εντοπίστηκαν γνωστά παλιά meta keys."
 
-#: includes/admin-page.php:102
+#: includes/admin-page.php:113
 msgid "What is included"
 msgstr "Τι περιλαμβάνεται"
 
-#: includes/admin-page.php:102
+#: includes/admin-page.php:113
 msgid "Checkout"
 msgstr "Checkout"
 
-#: includes/admin-page.php:102
+#: includes/admin-page.php:113
 msgid ""
 "Receipt or invoice, WooCommerce billing company, VAT number, tax office, "
 "and business activity."
@@ -130,11 +149,11 @@ msgstr ""
 "Απόδειξη ή τιμολόγιο, εταιρεία χρέωσης WooCommerce, ΑΦΜ, ΔΟΥ και "
 "δραστηριότητα."
 
-#: includes/admin-page.php:102
+#: includes/admin-page.php:113
 msgid "Order lifecycle"
 msgstr "Κύκλος ζωής παραγγελίας"
 
-#: includes/admin-page.php:102
+#: includes/admin-page.php:113
 msgid ""
 "Order admin, transactional emails, My Account details, privacy export, and "
 "erasure."
@@ -142,11 +161,11 @@ msgstr ""
 "Διαχείριση παραγγελίας, email συναλλαγών, στοιχεία στον λογαριασμό, εξαγωγή "
 "και διαγραφή δεδομένων απορρήτου."
 
-#: includes/admin-page.php:102
+#: includes/admin-page.php:113
 msgid "Deliberate limits"
 msgstr "Σκόπιμα όρια"
 
-#: includes/admin-page.php:102
+#: includes/admin-page.php:113
 msgid ""
 "No myDATA, PDF documents, numbering, tax calculation, AADE/VIES calls, COD "
 "fees, courier, or payment rules."
@@ -154,90 +173,90 @@ msgstr ""
 "Χωρίς myDATA, έγγραφα PDF, αρίθμηση, φορολογικούς υπολογισμούς, κλήσεις "
 "ΑΑΔΕ/VIES, χρεώσεις αντικαταβολής, courier ή κανόνες πληρωμής."
 
-#: includes/admin-page.php:103
+#: includes/admin-page.php:114
 msgid "Built by Lineweb"
 msgstr "Κατασκευάστηκε από τη Lineweb"
 
-#: includes/admin-page.php:103
+#: includes/admin-page.php:114
 msgid "Custom websites, software, and practical automation · Thessaloniki, Greece"
 msgstr ""
 "Custom ιστοσελίδες, λογισμικό και πρακτικοί αυτοματισμοί · Θεσσαλονίκη, "
 "Ελλάδα"
 
-#: includes/checkout-fields.php:49 includes/checkout-fields.php:164
-#: includes/order-data.php:101 includes/order-data.php:105
+#: includes/checkout-fields.php:49 includes/checkout-fields.php:172
+#: includes/order-data.php:114 includes/order-data.php:118
 msgid "Document type"
 msgstr "Τύπος παραστατικού"
 
-#: includes/checkout-fields.php:56 includes/checkout-fields.php:169
-#: includes/order-data.php:101
+#: includes/checkout-fields.php:57 includes/checkout-fields.php:177
+#: includes/order-data.php:114
 msgid "Receipt"
 msgstr "Απόδειξη"
 
-#: includes/checkout-fields.php:60 includes/checkout-fields.php:170
-#: includes/order-data.php:105
+#: includes/checkout-fields.php:61 includes/checkout-fields.php:178
+#: includes/order-data.php:118
 msgid "Invoice"
 msgstr "Τιμολόγιο"
 
-#: includes/checkout-fields.php:71 includes/checkout-fields.php:183
-#: includes/order-data.php:107
+#: includes/checkout-fields.php:72 includes/checkout-fields.php:191
+#: includes/order-data.php:120
 msgid "VAT number (ΑΦΜ)"
 msgstr "Αριθμός Φορολογικού Μητρώου (ΑΦΜ)"
 
-#: includes/checkout-fields.php:79 includes/checkout-fields.php:184
-#: includes/order-data.php:108
+#: includes/checkout-fields.php:79 includes/checkout-fields.php:192
+#: includes/order-data.php:121
 msgid "Tax office (ΔΟΥ)"
 msgstr "ΔΟΥ"
 
-#: includes/checkout-fields.php:83 includes/checkout-fields.php:185
-#: includes/order-data.php:109
+#: includes/checkout-fields.php:83 includes/checkout-fields.php:193
+#: includes/order-data.php:122
 msgid "Business activity"
 msgstr "Δραστηριότητα επιχείρησης"
 
-#: includes/checkout-fields.php:150 includes/checkout-fields.php:227
+#: includes/checkout-fields.php:158 includes/checkout-fields.php:235
 msgid "Enter a valid 9-digit Greek VAT number."
 msgstr "Εισαγάγετε έγκυρο ελληνικό ΑΦΜ 9 ψηφίων."
 
-#: includes/checkout-fields.php:215 includes/checkout-fields.php:260
+#: includes/checkout-fields.php:223 includes/checkout-fields.php:295
 msgid "Company name is required for an invoice."
 msgstr "Η επωνυμία εταιρείας είναι υποχρεωτική για τιμολόγιο."
 
-#: includes/checkout-fields.php:216 includes/checkout-fields.php:250
+#: includes/checkout-fields.php:224 includes/checkout-fields.php:258
 msgid "VAT number is required for an invoice."
 msgstr "Το ΑΦΜ είναι υποχρεωτικό για τιμολόγιο."
 
-#: includes/checkout-fields.php:217 includes/checkout-fields.php:251
+#: includes/checkout-fields.php:225 includes/checkout-fields.php:259
 msgid "Tax office is required for an invoice."
 msgstr "Η ΔΟΥ είναι υποχρεωτική για τιμολόγιο."
 
-#: includes/checkout-fields.php:218 includes/checkout-fields.php:252
+#: includes/checkout-fields.php:226 includes/checkout-fields.php:260
 msgid "Business activity is required for an invoice."
 msgstr "Η δραστηριότητα επιχείρησης είναι υποχρεωτική για τιμολόγιο."
 
-#: includes/checkout-fields.php:230
+#: includes/checkout-fields.php:238 includes/checkout-fields.php:268
 msgid "Tax office must be 100 characters or fewer."
 msgstr "Η ΔΟΥ πρέπει να έχει έως 100 χαρακτήρες."
 
-#: includes/checkout-fields.php:233
+#: includes/checkout-fields.php:241 includes/checkout-fields.php:271
 msgid "Business activity must be 160 characters or fewer."
 msgstr "Η δραστηριότητα επιχείρησης πρέπει να έχει έως 160 χαρακτήρες."
 
-#: includes/order-data.php:106
+#: includes/order-data.php:119
 msgid "Company"
 msgstr "Εταιρεία"
 
-#: includes/order-data.php:123
+#: includes/order-data.php:140
 msgid "Greek document details"
 msgstr "Στοιχεία ελληνικού παραστατικού"
 
-#: includes/order-data.php:158
+#: includes/order-data.php:180
 msgid "Document details"
 msgstr "Στοιχεία παραστατικού"
 
-#: includes/privacy.php:18 includes/privacy.php:65
+#: includes/privacy.php:18 includes/privacy.php:69
 msgid "Lineweb Checkout GR order data"
 msgstr "Δεδομένα παραγγελίας Lineweb Checkout GR"
 
-#: includes/privacy.php:49
+#: includes/privacy.php:53
 msgid "Greek checkout document details"
 msgstr "Στοιχεία ελληνικού παραστατικού checkout"

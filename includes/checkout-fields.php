@@ -45,12 +45,13 @@ function lineweb_checkout_gr_register_block_fields() {
 
 	woocommerce_register_additional_checkout_field(
 		array(
-			'id'       => 'lineweb-checkout-gr/document-type',
-			'label'    => __( 'Document type', 'lineweb-checkout-gr' ),
-			'location' => 'order',
-			'type'     => 'select',
-			'required' => true,
-			'options'  => array(
+			'id'                         => 'lineweb-checkout-gr/document-type',
+			'label'                      => __( 'Document type', 'lineweb-checkout-gr' ),
+			'location'                   => 'order',
+			'type'                       => 'select',
+			'required'                   => true,
+			'show_in_order_confirmation' => false,
+			'options'                    => array(
 				array(
 					'value' => 'receipt',
 					'label' => __( 'Receipt', 'lineweb-checkout-gr' ),
@@ -72,7 +73,6 @@ function lineweb_checkout_gr_register_block_fields() {
 			'attributes' => array(
 				'pattern'     => '[0-9]{9}',
 				'maxLength'   => 9,
-				'autocomplete' => 'off',
 			),
 		),
 		'tax-office' => array(
@@ -95,11 +95,14 @@ function lineweb_checkout_gr_register_block_fields() {
 			'required'          => $required,
 			'hidden'            => $hidden,
 			'attributes'        => $field['attributes'],
-			'sanitize_callback' => 'lineweb_checkout_gr_sanitize_block_field',
+			'sanitize_callback' => 'lineweb_checkout_gr_sanitize_activity',
+			'show_in_order_confirmation' => false,
 		);
 		if ( 'vat-number' === $field_name ) {
 			$args['sanitize_callback'] = 'lineweb_checkout_gr_normalize_vat';
 			$args['validate_callback'] = 'lineweb_checkout_gr_validate_block_vat';
+		} elseif ( 'tax-office' === $field_name ) {
+			$args['sanitize_callback'] = 'lineweb_checkout_gr_sanitize_tax_office';
 		}
 		woocommerce_register_additional_checkout_field( $args );
 	}
@@ -123,8 +126,13 @@ add_filter( 'woocommerce_get_default_value_for_lineweb-checkout-gr/document-type
  * @param mixed $value Raw field value.
  * @return string
  */
-function lineweb_checkout_gr_sanitize_block_field( $value ) {
+function lineweb_checkout_gr_sanitize_activity( $value ) {
 	return lineweb_checkout_gr_sanitize_text_value( $value, 160 );
+}
+
+/** Sanitize and bound the Checkout Block tax-office value. */
+function lineweb_checkout_gr_sanitize_tax_office( $value ) {
+	return lineweb_checkout_gr_sanitize_text_value( $value, 100 );
 }
 
 /** Sanitize and length-bound one plain-text checkout value. */
@@ -243,7 +251,7 @@ add_action( 'woocommerce_after_checkout_validation', 'lineweb_checkout_gr_valida
  * @param string   $group Field group.
  */
 function lineweb_checkout_gr_validate_block_checkout( $errors, $fields, $group ) {
-	if ( 'invoice' !== ( $fields['lineweb-checkout-gr/document-type'] ?? 'receipt' ) ) {
+	if ( 'other' !== $group || 'invoice' !== ( $fields['lineweb-checkout-gr/document-type'] ?? 'receipt' ) ) {
 		return;
 	}
 	$required = array(
@@ -256,11 +264,39 @@ function lineweb_checkout_gr_validate_block_checkout( $errors, $fields, $group )
 			$errors->add( 'lineweb_checkout_gr_' . sanitize_key( $key ), $message );
 		}
 	}
-	if ( function_exists( 'WC' ) && WC()->customer && '' === trim( (string) WC()->customer->get_billing_company() ) ) {
-		$errors->add( 'lineweb_checkout_gr_billing_company', __( 'Company name is required for an invoice.', 'lineweb-checkout-gr' ) );
+	if ( lineweb_checkout_gr_text_length( $fields['lineweb-checkout-gr/tax-office'] ?? '' ) > 100 ) {
+		$errors->add( 'lineweb_checkout_gr_tax_office_length', __( 'Tax office must be 100 characters or fewer.', 'lineweb-checkout-gr' ) );
+	}
+	if ( lineweb_checkout_gr_text_length( $fields['lineweb-checkout-gr/activity'] ?? '' ) > 160 ) {
+		$errors->add( 'lineweb_checkout_gr_activity_length', __( 'Business activity must be 160 characters or fewer.', 'lineweb-checkout-gr' ) );
 	}
 }
 add_action( 'woocommerce_blocks_validate_location_order_fields', 'lineweb_checkout_gr_validate_block_checkout', 10, 3 );
+
+/**
+ * Validate the reused core company field after Store API billing data reaches the order.
+ *
+ * Additional-field validation runs before the Checkout Block has applied the billing
+ * address to the Woo customer, so WC()->customer is not a reliable source here.
+ *
+ * @param WC_Order        $order Current checkout order.
+ * @param WP_REST_Request $request Store API request.
+ * @throws Automattic\WooCommerce\StoreApi\Exceptions\RouteException When an invoice has no company.
+ */
+function lineweb_checkout_gr_validate_block_company( $order, $request ) {
+	if ( ! $order instanceof WC_Order || ! $request instanceof WP_REST_Request || 'POST' !== $request->get_method() ) {
+		return;
+	}
+	if ( 'invoice' !== lineweb_checkout_gr_order_value( $order, 'document_type' ) || '' !== trim( (string) $order->get_billing_company() ) ) {
+		return;
+	}
+	throw new Automattic\WooCommerce\StoreApi\Exceptions\RouteException(
+		'lineweb_checkout_gr_billing_company',
+		esc_html__( 'Company name is required for an invoice.', 'lineweb-checkout-gr' ),
+		400
+	);
+}
+add_action( 'woocommerce_store_api_checkout_update_order_from_request', 'lineweb_checkout_gr_validate_block_company', 20, 2 );
 
 /**
  * Load conditional classic-checkout behavior only on Checkout.

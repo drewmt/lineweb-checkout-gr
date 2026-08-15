@@ -24,11 +24,13 @@ Key features:
 * Receipt or Invoice document choice.
 * Conditional invoice fields in classic and block checkout.
 * Reuse of WooCommerce `billing_company` instead of a duplicate company field.
+* Read-only warning when the merchant has hidden the core company field required for invoices.
 * Local Greek VAT normalization and nine-digit checksum validation.
 * WooCommerce CRUD storage and HPOS compatibility.
 * Read-only scanner for likely duplicate checkout fields.
 * Preview of known legacy invoice meta keys without changing orders.
 * Personal-data export and erasure integration.
+* Synthetic test coverage for Block/classic checkout with HPOS enabled and disabled.
 
 The checksum is a format check, not proof of an active business. The plugin makes no AADE or VIES request.
 
@@ -39,7 +41,7 @@ Checkout GR does not issue documents, create PDFs or numbering, calculate tax, s
 1. Install and activate WooCommerce 10.8 or newer.
 2. Upload and activate Lineweb Checkout GR.
 3. Open WooCommerce > Checkout GR.
-4. Review duplicate-field and legacy-data diagnostics.
+4. Review company-field, duplicate-field, and legacy-data diagnostics.
 5. Test Receipt and Invoice through the checkout, order screen, email, and My Account flow before live use.
 
 == Screenshots ==
@@ -82,3 +84,5 @@ Report suspected vulnerabilities privately through https://lineweb.gr/contact/. 
 * Initial classic and Checkout Block field contract.
 * Added Greek VAT normalization and local checksum validation.
 * Added HPOS-safe order storage, admin, email, My Account, privacy, conflict, and migration-preview support.
+* Added fail-closed company-field diagnostics and bounded Store API validation.
+* Added Block/classic, HPOS on/off integration and browser test coverage.

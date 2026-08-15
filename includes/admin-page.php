@@ -81,6 +81,12 @@ function lineweb_checkout_gr_migration_preview() {
 	return $found;
 }
 
+/** Return the merchant-controlled WooCommerce company-field setting. */
+function lineweb_checkout_gr_company_field_state() {
+	$state = get_option( 'woocommerce_checkout_company_field', 'optional' );
+	return in_array( $state, array( 'hidden', 'optional', 'required' ), true ) ? $state : 'optional';
+}
+
 /** Render the product hub. */
 function lineweb_checkout_gr_render_admin_page() {
 	if ( ! current_user_can( 'manage_woocommerce' ) ) {
@@ -88,15 +94,20 @@ function lineweb_checkout_gr_render_admin_page() {
 	}
 	$conflicts = lineweb_checkout_gr_conflicts();
 	$legacy    = lineweb_checkout_gr_migration_preview();
+	$company   = lineweb_checkout_gr_company_field_state();
 	?>
 	<div class="wrap lineweb-suite-admin">
 		<section class="lineweb-suite-admin__hero" aria-labelledby="lineweb-checkout-gr-title">
 			<div><p class="lineweb-suite-admin__eyebrow"><?php esc_html_e( 'Lineweb Checkout GR', 'lineweb-checkout-gr' ); ?></p><h1 id="lineweb-checkout-gr-title"><?php esc_html_e( 'Greek checkout data, without duplicate company fields.', 'lineweb-checkout-gr' ); ?></h1><p class="lineweb-suite-admin__lede"><?php esc_html_e( 'Receipt or invoice details for classic and block checkout, using WooCommerce CRUD and a single canonical order contract.', 'lineweb-checkout-gr' ); ?></p></div>
-			<aside class="lineweb-suite-admin__brand-card"><img class="lineweb-suite-admin__brand-mark" src="<?php echo esc_url( LINEWEB_CHECKOUT_GR_URL . 'assets/lineweb-logo.png' ); ?>" alt="<?php esc_attr_e( 'Lineweb — Creative Digital Agency', 'lineweb-checkout-gr' ); ?>" /><div class="lineweb-suite-admin__brand-status"><div class="lineweb-suite-admin__status"><?php esc_html_e( 'Checkout GR is active', 'lineweb-checkout-gr' ); ?></div><p class="lineweb-suite-admin__brand-meta"><?php echo esc_html( sprintf( __( 'Version %s · HPOS ready', 'lineweb-checkout-gr' ), LINEWEB_CHECKOUT_GR_VERSION ) ); ?></p></div></aside>
+			<aside class="lineweb-suite-admin__brand-card"><img class="lineweb-suite-admin__brand-mark" src="<?php echo esc_url( LINEWEB_CHECKOUT_GR_URL . 'assets/lineweb-logo.png' ); ?>" alt="<?php esc_attr_e( 'Lineweb — Creative Digital Agency', 'lineweb-checkout-gr' ); ?>" /><div class="lineweb-suite-admin__brand-status"><div class="lineweb-suite-admin__status"><?php esc_html_e( 'Checkout GR is active', 'lineweb-checkout-gr' ); ?></div><p class="lineweb-suite-admin__brand-meta"><?php
+				/* translators: %s: Plugin version. */
+				echo esc_html( sprintf( __( 'Version %s · HPOS ready', 'lineweb-checkout-gr' ), LINEWEB_CHECKOUT_GR_VERSION ) );
+			?></p></div></aside>
 		</section>
 		<div class="lineweb-suite-admin__quick-stats"><div class="lineweb-suite-admin__stat"><strong><?php esc_html_e( 'Classic + Blocks', 'lineweb-checkout-gr' ); ?></strong><span><?php esc_html_e( 'One data contract', 'lineweb-checkout-gr' ); ?></span></div><div class="lineweb-suite-admin__stat"><strong><?php esc_html_e( 'Local checksum', 'lineweb-checkout-gr' ); ?></strong><span><?php esc_html_e( 'No AADE/VIES claim', 'lineweb-checkout-gr' ); ?></span></div><div class="lineweb-suite-admin__stat"><strong><?php esc_html_e( 'No bulk migration', 'lineweb-checkout-gr' ); ?></strong><span><?php esc_html_e( 'Preview only', 'lineweb-checkout-gr' ); ?></span></div></div>
 		<section class="lineweb-suite-admin__section"><div class="lineweb-suite-admin__section-heading"><h2><?php esc_html_e( 'Compatibility diagnostics', 'lineweb-checkout-gr' ); ?></h2><p><?php esc_html_e( 'These checks are read-only and do not edit checkout fields or orders.', 'lineweb-checkout-gr' ); ?></p></div><div class="lineweb-suite-admin__placement-list">
 			<div class="lineweb-suite-admin__placement"><div><strong><?php esc_html_e( 'Potential duplicate fields', 'lineweb-checkout-gr' ); ?></strong><span><?php echo esc_html( empty( $conflicts ) ? __( 'No conflicting VAT, tax-office, or duplicate invoice-company field keys detected.', 'lineweb-checkout-gr' ) : implode( ', ', $conflicts ) ); ?></span></div><span class="lineweb-suite-admin__badge<?php echo empty( $conflicts ) ? '' : ' is-disabled'; ?>"><?php echo esc_html( empty( $conflicts ) ? __( 'Ready', 'lineweb-checkout-gr' ) : __( 'Review', 'lineweb-checkout-gr' ) ); ?></span></div>
+			<div class="lineweb-suite-admin__placement"><div><strong><?php esc_html_e( 'WooCommerce company field', 'lineweb-checkout-gr' ); ?></strong><span><?php echo esc_html( 'hidden' === $company ? __( 'The core company field is hidden. Invoice checkout cannot complete until it is enabled in WooCommerce settings.', 'lineweb-checkout-gr' ) : __( 'The core WooCommerce company field is available for invoice checkout.', 'lineweb-checkout-gr' ) ); ?></span></div><span class="lineweb-suite-admin__badge<?php echo 'hidden' === $company ? ' is-disabled' : ''; ?>"><?php echo esc_html( 'hidden' === $company ? __( 'Review', 'lineweb-checkout-gr' ) : __( 'Ready', 'lineweb-checkout-gr' ) ); ?></span></div>
 			<div class="lineweb-suite-admin__placement"><div><strong><?php esc_html_e( 'Legacy migration preview', 'lineweb-checkout-gr' ); ?></strong><span><?php echo esc_html( empty( $legacy ) ? __( 'No known legacy meta keys detected.', 'lineweb-checkout-gr' ) : implode( ', ', array_map( static function ( $key, $count ) { return $key . ': ' . $count; }, array_keys( $legacy ), $legacy ) ) ); ?></span></div><span class="lineweb-suite-admin__badge<?php echo empty( $legacy ) ? '' : ' is-disabled'; ?>"><?php esc_html_e( 'Preview only', 'lineweb-checkout-gr' ); ?></span></div>
 		</div></section>
 		<section class="lineweb-suite-admin__section"><div class="lineweb-suite-admin__section-heading"><h2><?php esc_html_e( 'What is included', 'lineweb-checkout-gr' ); ?></h2></div><div class="lineweb-suite-admin__detail-grid"><article class="lineweb-suite-admin__detail"><h3><?php esc_html_e( 'Checkout', 'lineweb-checkout-gr' ); ?></h3><p><?php esc_html_e( 'Receipt or invoice, WooCommerce billing company, VAT number, tax office, and business activity.', 'lineweb-checkout-gr' ); ?></p></article><article class="lineweb-suite-admin__detail"><h3><?php esc_html_e( 'Order lifecycle', 'lineweb-checkout-gr' ); ?></h3><p><?php esc_html_e( 'Order admin, transactional emails, My Account details, privacy export, and erasure.', 'lineweb-checkout-gr' ); ?></p></article><article class="lineweb-suite-admin__detail"><h3><?php esc_html_e( 'Deliberate limits', 'lineweb-checkout-gr' ); ?></h3><p><?php esc_html_e( 'No myDATA, PDF documents, numbering, tax calculation, AADE/VIES calls, COD fees, courier, or payment rules.', 'lineweb-checkout-gr' ); ?></p></article></div></section>

@@ -41,7 +41,11 @@ function lineweb_checkout_gr_export_data( $email_address, $page = 1 ) {
 	$data = array();
 	foreach ( $orders->orders as $order ) {
 		$items = array();
-		foreach ( lineweb_checkout_gr_order_details( $order ) as $label => $value ) {
+		$details = lineweb_checkout_gr_order_details( $order );
+		if ( empty( $details ) ) {
+			continue;
+		}
+		foreach ( $details as $label => $value ) {
 			$items[] = array( 'name' => $label, 'value' => $value );
 		}
 		$data[] = array(
@@ -86,15 +90,23 @@ function lineweb_checkout_gr_erase_data( $email_address, $page = 1 ) {
 		)
 	);
 	$fields = array( 'document_type', 'vat_number', 'tax_office', 'activity' );
+	$removed = false;
 	foreach ( $orders->orders as $order ) {
+		$has_plugin_data = false;
 		foreach ( $fields as $field ) {
+			if ( '' !== lineweb_checkout_gr_order_value( $order, $field ) ) {
+				$has_plugin_data = true;
+			}
 			$order->delete_meta_data( lineweb_checkout_gr_meta_key( $field ) );
 			$order->delete_meta_data( '_wc_other/lineweb-checkout-gr/' . str_replace( '_', '-', $field ) );
 		}
-		$order->save();
+		if ( $has_plugin_data ) {
+			$order->save();
+			$removed = true;
+		}
 	}
 	return array(
-		'items_removed'  => ! empty( $orders->orders ),
+		'items_removed'  => $removed,
 		'items_retained' => false,
 		'messages'       => array(),
 		'done'           => $page >= $orders->max_num_pages,

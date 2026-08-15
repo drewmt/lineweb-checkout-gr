@@ -1,13 +1,23 @@
 {
   "name": "lineweb-checkout-gr",
   "version": "0.1.0",
-  "releaseDate": "2026-08-05 00:00+0000",
+  "releaseDate": "2026-08-15 00:00+0000",
+  "description": "Greek receipt and invoice fields for classic and block WooCommerce checkout with HPOS-safe order data.",
   "private": true,
   "license": "GPL-2.0-or-later",
   "scripts": {
     "build": "php -r \"echo 'No compiled assets required.\\n';\"",
-    "lint:php": "find . -name '*.php' -exec php -l {} +",
+    "env:activate": "wp-env run cli wp plugin activate woocommerce lineweb-checkout-gr",
+    "env:configure": "wp-env run cli wp eval-file /var/www/html/wp-content/plugins/lineweb-checkout-gr/tools/configure-e2e.php",
+    "env:seed": "wp-env run cli wp eval-file /var/www/html/wp-content/plugins/lineweb-checkout-gr/tools/seed-e2e.php",
+    "env:start": "wp-env start",
+    "env:stop": "wp-env stop",
+    "lint:css": "wp-scripts lint-style assets/checkout.css assets/admin.css",
+    "lint:js": "wp-scripts lint-js assets/checkout.js specs tools",
+    "lint:php": "find . -path ./node_modules -prune -o -name '*.php' -exec php -l {} +",
     "plugin-zip": "wp-scripts plugin-zip",
+    "test:e2e": "WP_BASE_URL=http://localhost:8888 playwright test --config playwright.config.ts",
+    "test:integration": "wp-env run cli wp eval-file /var/www/html/wp-content/plugins/lineweb-checkout-gr/tools/smoke-e2e.php",
     "test:unit": "php tests/run.php"
   },
   "files": [
@@ -18,6 +28,9 @@
     "readme.txt"
   ],
   "devDependencies": {
+    "@playwright/test": "^1.62.1",
+    "@wordpress/e2e-test-utils-playwright": "^1.52.0",
+    "@wordpress/env": "latest",
     "@wordpress/scripts": "^34.0.0"
   }
 }

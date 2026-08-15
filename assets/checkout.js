@@ -19,10 +19,12 @@ document.addEventListener( 'change', ( event ) => {
 		linewebCheckoutGrToggleInvoiceFields();
 	}
 } );
-document.addEventListener( 'DOMContentLoaded', linewebCheckoutGrToggleInvoiceFields );
+document.addEventListener(
+	'DOMContentLoaded',
+	linewebCheckoutGrToggleInvoiceFields
+);
 if ( globalThis.jQuery ) {
-	globalThis.jQuery( document.body ).on(
-		'updated_checkout',
-		linewebCheckoutGrToggleInvoiceFields
-	);
+	globalThis
+		.jQuery( document.body )
+		.on( 'updated_checkout', linewebCheckoutGrToggleInvoiceFields );
 }

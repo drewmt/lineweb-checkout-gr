@@ -17,9 +17,11 @@ Both screenshots use an isolated local demo store and a synthetic invoice exampl
 - A required **Receipt / Invoice** document-type choice.
 - Conditional invoice fields for company name, VAT number (ΑΦΜ), tax office (ΔΟΥ), and business activity.
 - Reuse of WooCommerce `billing_company` instead of a second company field.
+- A fail-closed diagnostic when the merchant has hidden the core company field.
 - Greek VAT normalization plus a local nine-digit checksum check.
 - A shared data contract for classic Checkout and the Checkout Block.
 - Display in WooCommerce order administration, transactional emails, and My Account order details.
+- A single document-details presentation on order confirmation and My Account, while preserving the official Checkout Block storage contract.
 - WordPress personal-data export and erasure integration.
 - Read-only diagnostics for likely duplicate checkout fields and known legacy order meta keys.
 
@@ -27,9 +29,10 @@ Both screenshots use an isolated local demo store and a synthetic invoice exampl
 
 1. Open **WooCommerce → Checkout GR** after activation.
 2. Review the duplicate-field diagnostic before running this plugin beside another Greek invoice-fields extension.
-3. Check the legacy migration preview if the store has historical invoice data from another plugin. The preview does not change orders.
-4. Test both Receipt and Invoice on the checkout type used by the store.
-5. Confirm the details on the order screen, in transactional emails, and in the customer's My Account order view.
+3. Confirm that the core WooCommerce company field is available. Checkout GR never changes this merchant setting automatically.
+4. Check the legacy migration preview if the store has historical invoice data from another plugin. The preview does not change orders.
+5. Test both Receipt and Invoice on the checkout type used by the store.
+6. Confirm the details on the order screen, in transactional emails, and in the customer's My Account order view.
 
 For an invoice, company name, VAT number, tax office, and business activity become required. For a receipt, the plugin removes its invoice-only order values.
 
@@ -52,6 +55,10 @@ For an invoice, company name, VAT number, tax office, and business activity beco
 Validation is deliberately local. The plugin normalizes the entered value and checks the Greek nine-digit checksum. A passing checksum does **not** prove that a business is active, that its registration details are current, or that an invoice may legally be issued.
 
 The plugin does not contact AADE or VIES.
+
+## Verified checkout matrix
+
+The source repository includes synthetic, local-only runtime and browser tests for Checkout Block and classic Checkout with HPOS both enabled and disabled. The journeys cover guest and logged-in checkout, invalid and valid VAT numbers, receipt data minimization, failed-payment retry, order administration, My Account, email fields, migration preview, and WordPress privacy export/erasure. No real order or customer data is used by the fixtures.
 
 ## Privacy
 

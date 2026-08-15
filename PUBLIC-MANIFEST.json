@@ -2,12 +2,16 @@
   "plugin": "lineweb-checkout-gr",
   "files": [
     {
+      "path": ".github/workflows/quality.yml",
+      "sha256": "35ab983f25cbd39cf8f1bf6f7ba1e6ada1ec7fb3253beb3b7e5adb5cf8c13160"
+    },
+    {
       "path": ".gitignore",
-      "sha256": "21bb46f943030831bcb6cd25f71b1daa5733c849bf79bf239967287864c1b458"
+      "sha256": "0d483ab2fe15c2ace38af0c3ed18d70806eba4a6d88c6297357678b8cba40590"
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "474f15f04d65d9e7f009991ff2f12815245f60cc376649019b67bfe692329f8e"
+      "sha256": "72fd1ec8de14639e4c54e2e3469691056028fb5cfc8085827dbe53223d53a36b"
     },
     {
       "path": "LICENSE",
@@ -15,7 +19,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "78b9a5a5c05c4231308c7e2873ba4f5b62a4053f86d23be6752158aec8cfe319"
+      "sha256": "02a9d9d100ab68101ba905dfc8448010d5a05b85c0b27e8c71f103729958f258"
     },
     {
       "path": "SECURITY.md",
@@ -35,7 +39,7 @@
     },
     {
       "path": "assets/checkout.js",
-      "sha256": "5e846a64cf90f0716c1a8bc3fec1d397388fb357a14d1442839538980588314b"
+      "sha256": "d2d0fc018ebb22d61ec203d1a5f083ff365a635d939d681948d79598cf20fcb3"
     },
     {
       "path": "assets/lineweb-logo.png",
@@ -43,19 +47,19 @@
     },
     {
       "path": "includes/admin-page.php",
-      "sha256": "6e4589cc7120b898aef2ce1954b99a12465d8e0588963f1caf38aa41894bae7f"
+      "sha256": "f2523397624ae921f1e47750c561d70b9076a00c2b6937418efaaf3e77a6f5e4"
     },
     {
       "path": "includes/checkout-fields.php",
-      "sha256": "e26680acb6ca15627953fcea54c3d48d3d00446477f6caa237d30ed6175806a5"
+      "sha256": "b890489948be2c9bbe2b6b26c92fe1e5416967e549ae12494a46bcbab257ca14"
     },
     {
       "path": "includes/order-data.php",
-      "sha256": "b110ce15a43838fceb4401a0702bce9938d98971e466e68cbcecf8fc57d17121"
+      "sha256": "45ff1c6983c7157b94e1c73552ac1025678fa08c1747cc6248f9fd6f2bd6eecc"
     },
     {
       "path": "includes/privacy.php",
-      "sha256": "ec3adc6cf5da16dd00d7794b709aa34998667b58fe8d02fb79036ef94c760a43"
+      "sha256": "e8193585702402bd94017e7767ade9a507d4be00abb3c955e18672d33f9272cc"
     },
     {
       "path": "includes/validation.php",
@@ -63,31 +67,59 @@
     },
     {
       "path": "languages/lineweb-checkout-gr-el_GR.mo",
-      "sha256": "070bd79f9b4e4b8629b61f04a8be1884b472ffec8378f46208a71803c4e85140"
+      "sha256": "48b9e8fe7766c2d1a4873c86ab0b12eb3db74fb88f6b4844599ccebae22de342"
     },
     {
       "path": "languages/lineweb-checkout-gr-el_GR.po",
-      "sha256": "7a18030c6bdaeee75732d2a24120de235cfc229a71488bc4c93ac433f8a57b08"
+      "sha256": "2cd988b1f702579f16c4bbb83f192625272225193a0219fcdd1e4fa11e0dbaa5"
     },
     {
       "path": "languages/lineweb-checkout-gr.pot",
-      "sha256": "1ad2cfd9d4153ace85c75fb7aab598b653fd52c0935a03919edaee3181219d94"
+      "sha256": "f11733318527b99220df688b2385536bfd71ef2f2620494bd152eb9df7313739"
     },
     {
       "path": "lineweb-checkout-gr.php",
       "sha256": "04c37761896ef4efb3b02d576268d9530fa6b6c9e494aa4205a4e2fb887eb6ad"
     },
     {
+      "path": "package-lock.json",
+      "sha256": "d45f638ff90ef4b219ff81a0d382108f17232be7951a69719c90f2fe412f46eb"
+    },
+    {
       "path": "package.json",
-      "sha256": "79cd84badb56a43d81a5c81670fb188d409aa6e1f9348d73a8a1312536829779"
+      "sha256": "cd7568654a6952dec698b8bd75cedf20278cf106bea2820fcdaa023121178e1a"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "688df2ba4ead4501cf1bda13c3837ad4e68f515068c4dbee4920ac7ccb9eaa9a"
     },
     {
       "path": "readme.txt",
-      "sha256": "fab9aa87ebbfc02fb44c43753e7ace7b09af2c16af847db58e63c367aff72339"
+      "sha256": "2ccaca1b2db8e7ea1402df1140b0aad70b4a4778d0d0b7f2ab3ffa7442ea06c3"
+    },
+    {
+      "path": "specs/checkout.spec.ts",
+      "sha256": "9cbe970097f2c8b84364859fc8f7418cb435ac20cea299dfe52206e2f4044fb9"
     },
     {
       "path": "tests/run.php",
-      "sha256": "20528a791cdc8f4af6f339d6c03817cde2c778fe1decb1b2e22dbd1dcf2a19c4"
+      "sha256": "14f547be21cae969fe8b93299a82d1ac5618025691d3b26ceb78d31b20fd8c34"
+    },
+    {
+      "path": "tools/configure-e2e.php",
+      "sha256": "4e4d3abeb7f3550a8955219627a334c4c918a1df73aeb59762ffd7ee2e6fa4d1"
+    },
+    {
+      "path": "tools/seed-e2e.php",
+      "sha256": "67a27df8e862e0010fccfd0d45711a0826850bae078cfbb6d22927b1d05f5845"
+    },
+    {
+      "path": "tools/smoke-e2e.php",
+      "sha256": "ff1e0a01c0cd78cafdc9f75eb4986ce76c5511ef809adad4138d04418a32b7cb"
+    },
+    {
+      "path": "tools/write-ci-wp-env.mjs",
+      "sha256": "933cc324b1b3685925ca22f19b38df13b95f99edfc105b95b56531d51bf56adc"
     },
     {
       "path": "wordpress-org-assets/banner-1544x500.png",
