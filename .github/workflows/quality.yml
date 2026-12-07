@@ -102,8 +102,11 @@ jobs:
             - run: npm run env:start
             - run: npx wp-env run cli wp plugin activate woocommerce
             - run: npx wp-env run cli wp plugin install /var/www/html/wp-content/lineweb-ci/lineweb-checkout-gr.zip --activate
-            - run: npx wp-env run cli wp plugin install plugin-check
-            - run: npx wp-env run cli wp plugin activate plugin-check
+            - name: Fetch and verify the Plugin Check package
+              run: |
+                  curl -fLsS --retry 2 -o plugin-check-2.2.0.zip https://downloads.wordpress.org/plugin/plugin-check.2.2.0.zip
+                  echo 'c9d26a644c4be2f7eb6223e837b2b38a9780a7873e7db30f49507412d541243b  plugin-check-2.2.0.zip' | sha256sum --check
+            - run: npx wp-env run cli wp plugin install /var/www/html/wp-content/lineweb-ci/plugin-check-2.2.0.zip --activate
             - run: npx wp-env run cli wp plugin is-active plugin-check
             - run: npx wp-env run cli wp plugin check lineweb-checkout-gr --require=./wp-content/plugins/plugin-check/cli.php
             - uses: actions/upload-artifact@v4
