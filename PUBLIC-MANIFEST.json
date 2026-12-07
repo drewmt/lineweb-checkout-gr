@@ -3,31 +3,11 @@
   "files": [
     {
       "path": ".github/workflows/quality.yml",
-      "sha256": "35ab983f25cbd39cf8f1bf6f7ba1e6ada1ec7fb3253beb3b7e5adb5cf8c13160"
+      "sha256": "3b9bd89304200891ed16db6d6002d9a7e49a2b99edf660e661247a46eca4242e"
     },
     {
       "path": ".gitignore",
       "sha256": "0d483ab2fe15c2ace38af0c3ed18d70806eba4a6d88c6297357678b8cba40590"
-    },
-    {
-      "path": "CHANGELOG.md",
-      "sha256": "72fd1ec8de14639e4c54e2e3469691056028fb5cfc8085827dbe53223d53a36b"
-    },
-    {
-      "path": "LICENSE",
-      "sha256": "e8aa9b9f83a05d23356b4b5430549340ddafc0ec5d1edecd21d3d15d4e337180"
-    },
-    {
-      "path": "README.md",
-      "sha256": "02a9d9d100ab68101ba905dfc8448010d5a05b85c0b27e8c71f103729958f258"
-    },
-    {
-      "path": "SECURITY.md",
-      "sha256": "1291a31817a01e93ba442c668d1daa71e3e961624a0e5b19b356e4310f5af972"
-    },
-    {
-      "path": "SUPPORT.md",
-      "sha256": "9be0c8063aa5321fbcb67a4ec7c74e543755bc0ba8442a635de10d043428cd6d"
     },
     {
       "path": "assets/admin.css",
@@ -44,6 +24,10 @@
     {
       "path": "assets/lineweb-logo.png",
       "sha256": "0aa0e744e33029b30875eba73f4cb3b6eeb8a46230ba0e5873fe071171e38a4f"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "72fd1ec8de14639e4c54e2e3469691056028fb5cfc8085827dbe53223d53a36b"
     },
     {
       "path": "includes/admin-page.php",
@@ -78,28 +62,44 @@
       "sha256": "f11733318527b99220df688b2385536bfd71ef2f2620494bd152eb9df7313739"
     },
     {
+      "path": "LICENSE",
+      "sha256": "e8aa9b9f83a05d23356b4b5430549340ddafc0ec5d1edecd21d3d15d4e337180"
+    },
+    {
       "path": "lineweb-checkout-gr.php",
       "sha256": "04c37761896ef4efb3b02d576268d9530fa6b6c9e494aa4205a4e2fb887eb6ad"
     },
     {
       "path": "package-lock.json",
-      "sha256": "d45f638ff90ef4b219ff81a0d382108f17232be7951a69719c90f2fe412f46eb"
+      "sha256": "70c1d68a1a1eb7678ba9163285efa2d8a70e265d60365d6ea8da4b732dcc00bc"
     },
     {
       "path": "package.json",
-      "sha256": "cd7568654a6952dec698b8bd75cedf20278cf106bea2820fcdaa023121178e1a"
+      "sha256": "fc57fcae9f8e747253c52a0a3f63bf24c4566f28404c05d2a96588cc918af020"
     },
     {
       "path": "playwright.config.ts",
       "sha256": "688df2ba4ead4501cf1bda13c3837ad4e68f515068c4dbee4920ac7ccb9eaa9a"
     },
     {
+      "path": "README.md",
+      "sha256": "02a9d9d100ab68101ba905dfc8448010d5a05b85c0b27e8c71f103729958f258"
+    },
+    {
       "path": "readme.txt",
       "sha256": "2ccaca1b2db8e7ea1402df1140b0aad70b4a4778d0d0b7f2ab3ffa7442ea06c3"
     },
     {
+      "path": "SECURITY.md",
+      "sha256": "1291a31817a01e93ba442c668d1daa71e3e961624a0e5b19b356e4310f5af972"
+    },
+    {
       "path": "specs/checkout.spec.ts",
       "sha256": "9cbe970097f2c8b84364859fc8f7418cb435ac20cea299dfe52206e2f4044fb9"
+    },
+    {
+      "path": "SUPPORT.md",
+      "sha256": "9be0c8063aa5321fbcb67a4ec7c74e543755bc0ba8442a635de10d043428cd6d"
     },
     {
       "path": "tests/run.php",

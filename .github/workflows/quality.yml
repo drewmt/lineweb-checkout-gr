@@ -20,7 +20,7 @@ jobs:
             - uses: actions/checkout@v7
             - uses: actions/setup-node@v7
               with:
-                  node-version: 22
+                  node-version: 24
                   cache: npm
             - uses: shivammathur/setup-php@v2
               with:
@@ -61,7 +61,7 @@ jobs:
             - uses: actions/checkout@v7
             - uses: actions/setup-node@v7
               with:
-                  node-version: 22
+                  node-version: 24
                   cache: npm
             - run: npm ci --no-audit --no-fund
             - run: npx playwright install --with-deps chromium
@@ -91,7 +91,7 @@ jobs:
             - uses: actions/checkout@v7
             - uses: actions/setup-node@v7
               with:
-                  node-version: 22
+                  node-version: 24
                   cache: npm
             - run: npm ci --no-audit --no-fund
             - run: npm run plugin-zip
@@ -102,8 +102,16 @@ jobs:
             - run: npm run env:start
             - run: npx wp-env run cli wp plugin activate woocommerce
             - run: npx wp-env run cli wp plugin install /var/www/html/wp-content/lineweb-ci/lineweb-checkout-gr.zip --activate
-            - run: npx wp-env run cli wp plugin install plugin-check --activate
-            - run: npx wp-env run cli wp plugin check lineweb-checkout-gr
+            - run: npx wp-env run cli wp plugin is-active lineweb-checkout-gr
+            - run: npm run env:stop
+            - name: Extract the installed release candidate for Plugin Check
+              run: |
+                  unzip -q lineweb-checkout-gr.zip -d .ci-release
+                  test -f .ci-release/lineweb-checkout-gr/lineweb-checkout-gr.php
+            - uses: wordpress/plugin-check-action@10857da14b6c2246d15402b3e69f777edcf8c12e # v1
+              with:
+                  build-dir: ./.ci-release/lineweb-checkout-gr
+                  wp-version: latest
             - uses: actions/upload-artifact@v4
               with:
                   name: lineweb-checkout-gr-release-candidate
@@ -134,7 +142,7 @@ jobs:
             - uses: actions/checkout@v7
             - uses: actions/setup-node@v7
               with:
-                  node-version: 22
+                  node-version: 24
                   cache: npm
             - run: npm ci --no-audit --no-fund
             - name: Configure WordPress, WooCommerce, and PHP
@@ -144,8 +152,11 @@ jobs:
                   PHP_VERSION: ${{ matrix.php }}
               run: node tools/write-ci-wp-env.mjs
             - run: npm run env:start
-            - run: npm run env:activate
-            - run: npx wp-env run cli wp plugin status lineweb-checkout-gr
+            - run: npx wp-env run cli wp core version
+            - run: npx wp-env run cli wp plugin activate woocommerce
+            - run: npx wp-env run cli wp plugin is-active woocommerce
+            - run: npx wp-env run cli wp plugin activate lineweb-checkout-gr
+            - run: npx wp-env run cli wp plugin is-active lineweb-checkout-gr
             - name: Verify checkout integration registration
               run: >-
                   npx wp-env run cli wp eval
