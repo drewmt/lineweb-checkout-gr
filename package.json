@@ -28,9 +28,16 @@
     "readme.txt"
   ],
   "devDependencies": {
+    "@types/node": "^22.0.0",
     "@playwright/test": "^1.62.1",
-    "@wordpress/e2e-test-utils-playwright": "^1.52.0",
-    "@wordpress/env": "latest",
-    "@wordpress/scripts": "^34.0.0"
+    "@wordpress/e2e-test-utils-playwright": "3.4.0",
+    "@wordpress/env": "12.3.0",
+    "@wordpress/scripts": "37.3.0",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "@wp-playground/storage": {
+      "isomorphic-git": "1.38.8"
+    }
   }
 }
