@@ -102,13 +102,16 @@ jobs:
             - run: npm run env:start
             - run: npx wp-env run cli wp plugin activate woocommerce
             - run: npx wp-env run cli wp plugin install /var/www/html/wp-content/lineweb-ci/lineweb-checkout-gr.zip --activate
-            - name: Fetch and verify the Plugin Check package
+            - run: npx wp-env run cli wp plugin is-active lineweb-checkout-gr
+            - run: npm run env:stop
+            - name: Extract the installed release candidate for Plugin Check
               run: |
-                  curl -fLsS --retry 2 -o plugin-check-2.2.0.zip https://downloads.wordpress.org/plugin/plugin-check.2.2.0.zip
-                  echo 'c9d26a644c4be2f7eb6223e837b2b38a9780a7873e7db30f49507412d541243b  plugin-check-2.2.0.zip' | sha256sum --check
-            - run: npx wp-env run cli wp plugin install /var/www/html/wp-content/lineweb-ci/plugin-check-2.2.0.zip --activate
-            - run: npx wp-env run cli wp plugin is-active plugin-check
-            - run: npx wp-env run cli wp plugin check lineweb-checkout-gr --require=./wp-content/plugins/plugin-check/cli.php
+                  unzip -q lineweb-checkout-gr.zip -d .ci-release
+                  test -f .ci-release/lineweb-checkout-gr/lineweb-checkout-gr.php
+            - uses: wordpress/plugin-check-action@10857da14b6c2246d15402b3e69f777edcf8c12e # v1
+              with:
+                  build-dir: ./.ci-release/lineweb-checkout-gr
+                  wp-version: latest
             - uses: actions/upload-artifact@v4
               with:
                   name: lineweb-checkout-gr-release-candidate

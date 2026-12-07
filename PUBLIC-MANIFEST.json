@@ -3,7 +3,7 @@
   "files": [
     {
       "path": ".github/workflows/quality.yml",
-      "sha256": "f24e228aa30069f49a95dafb86a289de8f296d50917ab5fce177f5aefcd6c488"
+      "sha256": "3b9bd89304200891ed16db6d6002d9a7e49a2b99edf660e661247a46eca4242e"
     },
     {
       "path": ".gitignore",
