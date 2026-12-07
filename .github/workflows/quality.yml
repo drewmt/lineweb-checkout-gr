@@ -102,8 +102,10 @@ jobs:
             - run: npm run env:start
             - run: npx wp-env run cli wp plugin activate woocommerce
             - run: npx wp-env run cli wp plugin install /var/www/html/wp-content/lineweb-ci/lineweb-checkout-gr.zip --activate
-            - run: npx wp-env run cli wp plugin install plugin-check --activate
-            - run: npx wp-env run cli wp plugin check lineweb-checkout-gr
+            - run: npx wp-env run cli wp plugin install plugin-check
+            - run: npx wp-env run cli wp plugin activate plugin-check
+            - run: npx wp-env run cli wp plugin is-active plugin-check
+            - run: npx wp-env run cli wp plugin check lineweb-checkout-gr --require=./wp-content/plugins/plugin-check/cli.php
             - uses: actions/upload-artifact@v4
               with:
                   name: lineweb-checkout-gr-release-candidate
@@ -144,8 +146,11 @@ jobs:
                   PHP_VERSION: ${{ matrix.php }}
               run: node tools/write-ci-wp-env.mjs
             - run: npm run env:start
-            - run: npm run env:activate
-            - run: npx wp-env run cli wp plugin status lineweb-checkout-gr
+            - run: npx wp-env run cli wp core version
+            - run: npx wp-env run cli wp plugin activate woocommerce
+            - run: npx wp-env run cli wp plugin is-active woocommerce
+            - run: npx wp-env run cli wp plugin activate lineweb-checkout-gr
+            - run: npx wp-env run cli wp plugin is-active lineweb-checkout-gr
             - name: Verify checkout integration registration
               run: >-
                   npx wp-env run cli wp eval
